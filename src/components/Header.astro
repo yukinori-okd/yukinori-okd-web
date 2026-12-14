@@ -33,6 +33,28 @@ import ThemeSwitcher from './ThemeSwitcher.astro';
         </div>
     </nav>
 </header>
+
+<script>
+    let observer: ResizeObserver | undefined;
+
+    function observeHeader() {
+        observer?.disconnect();
+        const header = document.querySelector('header');
+        if (!header) return;
+        const update = () => {
+            document.documentElement.style.setProperty(
+                '--header-height',
+                `${header.getBoundingClientRect().height}px`,
+            );
+        };
+        update();
+        observer = new ResizeObserver(update);
+        observer.observe(header);
+    }
+
+    document.addEventListener('astro:page-load', observeHeader);
+</script>
+
 <style>
     header {
         position: sticky;

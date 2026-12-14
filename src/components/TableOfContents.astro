@@ -1,0 +1,89 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+    headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+
+{
+    items.length > 0 && (
+        <nav class="toc" aria-label="目次">
+            <details open>
+                <summary>目次</summary>
+                <ol>
+                    {items.map(({ depth, slug, text }) => (
+                        <li class={`depth-${depth}`}>
+                            <a href={`#${slug}`}>{text}</a>
+                        </li>
+                    ))}
+                </ol>
+            </details>
+        </nav>
+    )
+}
+
+<style>
+    .toc {
+        border: 1px solid rgb(var(--surface-sub));
+        border-radius: 8px;
+        padding: 0.6em 1.25em;
+        margin: 0 0 2em;
+        font-size: 0.9em;
+    }
+    summary {
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+        padding: 0.35em 0;
+        cursor: pointer;
+        font-weight: 700;
+        line-height: 1.5;
+        color: rgb(var(--text-primary));
+        list-style: none;
+    }
+    summary::-webkit-details-marker {
+        display: none;
+    }
+    summary::before {
+        content: '';
+        width: 0.4em;
+        height: 0.4em;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(-45deg);
+        transition: transform 0.15s ease;
+        flex-shrink: 0;
+    }
+    details[open] > summary::before {
+        transform: rotate(45deg);
+    }
+    ol {
+        list-style: none;
+        margin: 0.2em 0 0.4em;
+        padding: 0;
+    }
+    li {
+        line-height: 1.5;
+    }
+    li.depth-3 {
+        padding-left: 1.25em;
+    }
+    a {
+        display: block;
+        padding: 0.3em 0;
+        color: rgb(var(--text-body));
+        text-decoration: none;
+    }
+    li.depth-3 a {
+        font-size: 0.95em;
+        color: rgb(var(--text-secondary));
+    }
+    a:hover,
+    li.depth-3 a:hover {
+        color: rgb(var(--accent));
+    }
+</style>

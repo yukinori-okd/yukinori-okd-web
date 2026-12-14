@@ -94,6 +94,7 @@
 
 html {
     background: rgb(var(--surface-base));
+    scroll-padding-top: calc(var(--header-height, 4.5rem) + 1rem);
 }
 body {
     font-family: var(--font-atkinson);
